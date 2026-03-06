@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITelligence — Knowledge Challenge Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#07070f;
+  --surface:#0e0e1c;
+  --surface2:#141428;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --text:#f0f0f8;
+  --muted:#7878a0;
+  --accent:#7c5cfc;
+  --accent2:#e040fb;
+  --gold:#f5c842;
+  --green:#22d48e;
+  --red:#ff4d6d;
+  --cyan:#00e5ff;
+  --glow:rgba(124,92,252,0.35);
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BG GRID */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(124,92,252,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,252,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+}
+
+/* NOISE OVERLAY */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:0.4;z-index:0;
+}
+
+.page{display:none;min-height:100vh;position:relative;z-index:1;}
+.page.active{display:flex;flex-direction:column;animation:fadeUp 0.5s cubic-bezier(0.16,1,0.3,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ====== NAV ====== */
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 2.5rem;
+  background:rgba(7,7,15,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.5rem;font-weight:800;
+  display:flex;align-items:center;gap:0.5rem;
+  letter-spacing:-0.5px;
+}
+.logo-vit{color:var(--accent);}
+.logo-elligence{color:var(--text);}
+.logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent2);
+  display:inline-block;
+  margin-left:2px;
+  box-shadow:0 0 10px var(--accent2);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.nav-links{display:flex;gap:0.8rem;align-items:center;}
+.btn{
+  padding:0.5rem 1.3rem;
+  border:none;border-radius:10px;
+  cursor:pointer;font-size:0.875rem;font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s cubic-bezier(0.16,1,0.3,1);
+  letter-spacing:0.01em;
+}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2);}
+.btn-primary{
+  background:var(--accent);color:#fff;
+  box-shadow:0 0 20px rgba(124,92,252,0.3);
+}
+.btn-primary:hover{background:#9070ff;transform:translateY(-1px);box-shadow:0 4px 25px rgba(124,92,252,0.5);}
+.btn-outline{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+.btn-outline:hover{background:rgba(124,92,252,0.1);}
+.btn-danger{background:transparent;color:var(--red);border:1px solid rgba(255,77,109,0.3);}
+.btn-danger:hover{background:rgba(255,77,109,0.1);}
+.btn-lg{padding:0.85rem 2.2rem;font-size:1rem;border-radius:12px;}
+
+/* ====== HERO ====== */
+.hero{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:5rem 2rem 4rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-60%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;
+  width:400px;height:400px;
+  background:radial-gradient(circle, rgba(224,64,251,0.08) 0%, transparent 70%);
+  top:60%;left:30%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.4rem 1rem;
+  background:rgba(124,92,252,0.12);
+  border:1px solid rgba(124,92,252,0.3);
+  border-radius:100px;
+  font-size:0.78rem;font-weight:600;
+  color:var(--accent);
+  letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:2rem;
+}
+.hero-badge::before{content:'✦';color:var(--accent2);}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-2px;
+  margin-bottom:1.5rem;
+}
+.hero h1 .line1{display:block;color:var(--text);}
+.hero h1 .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 50%,var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-desc{
+  font-size:1.1rem;color:var(--muted);
+  max-width:480px;line-height:1.7;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-hero-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;padding:1rem 2.5rem;
+  border-radius:14px;font-size:1rem;font-weight:600;
+  border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  box-shadow:0 0 40px rgba(124,92,252,0.4);
+  transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.btn-hero-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 8px 50px rgba(124,92,252,0.6);}
+.btn-hero-primary:hover::after{opacity:1;}
+.btn-hero-sec{
+  background:rgba(255,255,255,0.05);color:var(--text);
+  border:1px solid var(--border2);
+  padding:1rem 2.5rem;border-radius:14px;
+  font-size:1rem;font-weight:500;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;
+}
+.btn-hero-sec:hover{background:rgba(255,255,255,0.1);}
+
+/* STATS */
+.stats-strip{
+  display:flex;gap:0;margin-top:4rem;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  flex-wrap:wrap;
+}
+.stat-item{
+  flex:1;min-width:120px;padding:1.5rem 2rem;
+  text-align:center;border-right:1px solid var(--border);
+  position:relative;
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-lbl{font-size:0.78rem;color:var(--muted);margin-top:0.3rem;letter-spacing:0.05em;}
+
+/* FEATURES ROW */
+.features-row{
+  display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;justify-content:center;
+}
+.feature-pill{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.5rem 1rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:100px;font-size:0.8rem;color:var(--muted);
+}
+.feature-pill span{font-size:1rem;}
+
+/* ====== MODAL ====== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(8px);
+  z-index:1000;display:none;
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:20px;padding:2.5rem;
+  width:100%;max-width:420px;position:relative;
+  animation:fadeUp 0.3s cubic-bezier(0.16,1,0.3,1);
+  box-shadow:0 40px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(124,92,252,0.1);
+}
+.modal-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.8rem;
+}
+.modal-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.4rem;font-weight:700;
+}
+.modal-close{
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(255,255,255,0.06);border:none;
+  color:var(--muted);cursor:pointer;font-size:1rem;
+  transition:all 0.2s;
+}
+.modal-close:hover{background:rgba(255,77,109,0.15);color:var(--red);}
+.form-group{margin-bottom:1.2rem;}
+.form-group label{display:block;font-size:0.8rem;font-weight:500;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.03em;}
+.form-group input{
+  width:100%;padding:0.8rem 1.1rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;color:var(--text);
+  font-size:0.95rem;font-family:'DM Sans',sans-serif;
+  outline:none;transition:border 0.2s,box-shadow 0.2s;
+}
+.form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,252,0.15);}
+.form-group input::placeholder{color:var(--muted);}
+.btn-full{width:100%;padding:0.9rem;font-size:0.95rem;border-radius:12px;}
+.form-switch{text-align:center;margin-top:1.2rem;font-size:0.83rem;color:var(--muted);}
+.form-switch a{color:var(--accent);cursor:pointer;}
+.form-switch a:hover{text-decoration:underline;}
+.msg{padding:0.7rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:0.83rem;}
+.msg.success{background:rgba(34,212,142,0.1);border:1px solid rgba(34,212,142,0.3);color:var(--green);}
+.msg.error{background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.3);color:var(--red);}
+
+/* DIVIDER */
+.modal-divider{display:flex;align-items:center;gap:0.8rem;margin:1rem 0;}
+.modal-divider::before,.modal-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.modal-divider span{font-size:0.75rem;color:var(--muted);}
+
+/* ====== DASHBOARD ====== */
+#dashboard{background:var(--bg);}
+.dash-header{
+  background:rgba(14,14,28,0.95);
+  padding:1.5rem 2.5rem;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.dash-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;}
+.dash-subtitle{color:var(--muted);font-size:0.85rem;margin-top:0.2rem;}
+.dash-actions{display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;}
+.dash-body{padding:2rem 2.5rem;max-width:1100px;margin:0 auto;width:100%;}
+.section-label{
+  font-size:0.75rem;font-weight:600;
+  color:var(--muted);letter-spacing:0.1em;
+  text-transform:uppercase;margin-bottom:1.2rem;
+}
+.subjects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1rem;
+}
+.subject-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;padding:1.8rem;
+  cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:0.5rem;
+}
+.subject-card::before{
+  content:'';position:absolute;
+  inset:0;opacity:0;
+  transition:opacity 0.3s;
+}
+.subject-card[data-color="purple"]::before{background:linear-gradient(135deg,rgba(124,92,252,0.08),transparent);}
+.subject-card[data-color="pink"]::before{background:linear-gradient(135deg,rgba(224,64,251,0.08),transparent);}
+.subject-card[data-color="cyan"]::before{background:linear-gradient(135deg,rgba(0,229,255,0.08),transparent);}
+.subject-card[data-color="gold"]::before{background:linear-gradient(135deg,rgba(245,200,66,0.08),transparent);}
+.subject-card[data-color="green"]::before{background:linear-gradient(135deg,rgba(34,212,142,0.08),transparent);}
+.subject-card[data-color="red"]::before{background:linear-gradient(135deg,rgba(255,77,109,0.08),transparent);}
+.subject-card:hover{transform:translateY(-3px);}
+.subject-card[data-color="purple"]:hover{border-color:rgba(124,92,252,0.5);box-shadow:0 8px 30px rgba(124,92,252,0.15);}
+.subject-card[data-color="pink"]:hover{border-color:rgba(224,64,251,0.5);box-shadow:0 8px 30px rgba(224,64,251,0.15);}
+.subject-card[data-color="cyan"]:hover{border-color:rgba(0,229,255,0.5);box-shadow:0 8px 30px rgba(0,229,255,0.15);}
+.subject-card[data-color="gold"]:hover{border-color:rgba(245,200,66,0.5);box-shadow:0 8px 30px rgba(245,200,66,0.15);}
+.subject-card[data-color="green"]:hover{border-color:rgba(34,212,142,0.5);box-shadow:0 8px 30px rgba(34,212,142,0.15);}
+.subject-card[data-color="red"]:hover{border-color:rgba(255,77,109,0.5);box-shadow:0 8px 30px rgba(255,77,109,0.15);}
+.subject-card:hover::before{opacity:1;}
+.s-icon{font-size:2rem;margin-bottom:0.5rem;}
+.s-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;}
+.s-desc{font-size:0.8rem;color:var(--muted);line-height:1.5;}
+.s-tag{
+  display:inline-block;padding:0.25rem 0.7rem;
+  border-radius:6px;font-size:0.7rem;font-weight:700;
+  margin-top:0.5rem;letter-spacing:0.05em;
+  width:fit-content;
+}
+.tag-purple{background:rgba(124,92,252,0.15);color:#b39dfc;}
+.tag-pink{background:rgba(224,64,251,0.15);color:#f09bfc;}
+.tag-cyan{background:rgba(0,229,255,0.15);color:#7ef6ff;}
+.tag-gold{background:rgba(245,200,66,0.15);color:#f5d86e;}
+.tag-green{background:rgba(34,212,142,0.15);color:#6febb3;}
+.tag-red{background:rgba(255,77,109,0.15);color:#ff8fa3;}
+
+/* ====== CONFIG ====== */
+#quiz-config{
+  align-items:center;justify-content:center;
+  padding:2rem;min-height:calc(100vh - 0px);
+}
+.config-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:24px;padding:2.8rem;
+  width:100%;max-width:540px;
+  box-shadow:0 40px 80px rgba(0,0,0,0.4);
+}
+.config-back{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  background:none;border:none;color:var(--muted);
+  cursor:pointer;font-size:0.83rem;margin-bottom:1.5rem;
+  font-family:'DM Sans',sans-serif;transition:color 0.2s;
+}
+.config-back:hover{color:var(--text);}
+.config-title{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;margin-bottom:0.3rem;}
+.config-sub{color:var(--muted);font-size:0.875rem;margin-bottom:2.2rem;}
+.config-sub strong{color:var(--accent);}
+.opt-group{margin-bottom:2rem;}
+.opt-group-label{font-size:0.8rem;font-weight:600;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1rem;}
+.opt-row{display:flex;gap:0.7rem;flex-wrap:wrap;}
+.opt-btn{
+  padding:0.65rem 1.3rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;color:var(--muted);
+  cursor:pointer;font-size:0.875rem;font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;
+}
+.opt-btn:hover{border-color:var(--border2);color:var(--text);}
+.opt-btn.selected{
+  background:rgba(124,92,252,0.15);
+  border-color:var(--accent);color:var(--text);
+}
+.config-error{
+  padding:0.7rem 1rem;border-radius:10px;
+  background:rgba(255,77,109,0.1);
+  border:1px solid rgba(255,77,109,0.3);
+  color:var(--red);font-size:0.83rem;
+  margin-bottom:1rem;display:none;
+}
+
+/* ====== QUIZ PAGE ====== */
+#quiz-page{flex-direction:column;}
+.quiz-topbar{
+  background:rgba(14,14,28,0.97);
+  backdrop-filter:blur(20px);
+  padding:1rem 2rem;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:0.8rem;
+  position:sticky;top:0;z-index:50;
+}
+.quiz-meta{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;}
+.meta-pill{
+  display:flex;align-items:center;gap:0.4rem;
+  font-size:0.8rem;color:var(--muted);
+}
+.meta-pill strong{color:var(--text);font-weight:600;}
+.timer-wrap{
+  display:flex;align-items:center;gap:0.5rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border2);
+  border-radius:12px;padding:0.5rem 1.1rem;
+}
+.timer{
+  font-family:'Syne',sans-serif;
+  font-size:1.2rem;font-weight:800;
+  color:var(--text);min-width:70px;text-align:center;
+}
+.timer.warn{color:var(--gold);animation:pulse 1s ease-in-out infinite;}
+.timer.danger{color:var(--red);}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+.quiz-body{flex:1;overflow-y:auto;}
+.questions-panel{padding:2rem;max-width:780px;margin:0 auto;width:100%;}
+
+.q-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;padding:2rem;
+  margin-bottom:1.5rem;
+  transition:border-color 0.2s;
+  position:relative;
+}
+.q-card.bookmarked{border-color:rgba(245,200,66,0.4);}
+.q-card.bookmarked::after{
+  content:'🔖';
+  position:absolute;top:1rem;left:-8px;
+  font-size:0.85rem;
+  background:var(--surface);padding:0.2rem;
+}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+.q-num{
+  font-size:0.75rem;font-weight:600;
+  color:var(--muted);letter-spacing:0.05em;
+}
+.bm-btn{
+  display:flex;align-items:center;gap:0.4rem;
+  padding:0.35rem 0.8rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:8px;color:var(--muted);
+  cursor:pointer;font-size:0.75rem;font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;
+}
+.bm-btn:hover{border-color:rgba(245,200,66,0.4);color:var(--gold);}
+.bm-btn.active{background:rgba(245,200,66,0.1);border-color:rgba(245,200,66,0.4);color:var(--gold);}
+.q-text{
+  font-size:1rem;font-weight:400;line-height:1.65;
+  margin-bottom:1.3rem;color:var(--text);
+}
+.diff-badge{
+  display:inline-block;padding:0.2rem 0.6rem;
+  border-radius:6px;font-size:0.7rem;font-weight:700;
+  margin-left:0.5rem;letter-spacing:0.04em;
+}
+.diff-Easy{background:rgba(34,212,142,0.12);color:var(--green);}
+.diff-Medium{background:rgba(245,200,66,0.12);color:var(--gold);}
+.diff-Hard{background:rgba(255,77,109,0.12);color:var(--red);}
+
+.opts-list{display:flex;flex-direction:column;gap:0.6rem;}
+.opt-item{
+  display:flex;align-items:center;gap:0.9rem;
+  padding:0.85rem 1.1rem;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:12px;cursor:pointer;
+  font-size:0.9rem;
+  transition:all 0.2s;
+}
+.opt-item:hover{background:rgba(124,92,252,0.08);border-color:rgba(124,92,252,0.3);}
+.opt-item.selected{background:rgba(124,92,252,0.12);border-color:var(--accent);}
+.opt-letter{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:700;flex-shrink:0;
+  transition:all 0.2s;
+}
+.opt-item.selected .opt-letter{background:var(--accent);border-color:var(--accent);color:#fff;}
+/* result states */
+.opt-item.correct{background:rgba(34,212,142,0.1);border-color:rgba(34,212,142,0.5);}
+.opt-item.correct .opt-letter{background:var(--green);border-color:var(--green);color:#000;}
+.opt-item.wrong{background:rgba(255,77,109,0.1);border-color:rgba(255,77,109,0.4);}
+.opt-item.wrong .opt-letter{background:var(--red);border-color:var(--red);color:#fff;}
+
+/* Q NAV */
+.q-nav-bar{
+  background:rgba(14,14,28,0.97);
+  border-top:1px solid var(--border);
+  padding:1rem 2rem;
+  display:flex;gap:0.4rem;flex-wrap:wrap;justify-content:center;
+  position:sticky;bottom:0;z-index:40;
+}
+.q-dot{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  cursor:pointer;font-size:0.73rem;font-weight:700;color:var(--muted);
+  transition:all 0.2s;display:flex;align-items:center;justify-content:center;
+}
+.q-dot:hover{border-color:var(--border2);color:var(--text);}
+.q-dot.answered{background:rgba(124,92,252,0.15);border-color:rgba(124,92,252,0.4);color:#b39dfc;}
+.q-dot.bm{border-color:rgba(245,200,66,0.4);}
+.q-dot.current{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* ====== RESULTS ====== */
+#results-page{background:var(--bg);padding:3rem 2rem;align-items:center;justify-content:flex-start;}
+.results-wrap{width:100%;max-width:800px;margin:0 auto;}
+.score-hero{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:24px;padding:3rem;
+  text-align:center;margin-bottom:1.5rem;
+  position:relative;overflow:hidden;
+}
+.score-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(124,92,252,0.12), transparent 60%);
+}
+.score-ring{
+  width:130px;height:130px;border-radius:50%;
+  border:4px solid;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;position:relative;
+}
+.score-ring.pass{border-color:var(--green);box-shadow:0 0 30px rgba(34,212,142,0.25);}
+.score-ring.fail{border-color:var(--red);box-shadow:0 0 30px rgba(255,77,109,0.2);}
+.score-pct{
+  font-family:'Syne',sans-serif;
+  font-size:2.2rem;font-weight:800;
+}
+.score-ring.pass .score-pct{color:var(--green);}
+.score-ring.fail .score-pct{color:var(--red);}
+.score-grade{font-size:0.8rem;font-weight:700;opacity:0.7;}
+.score-title{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;margin-bottom:0.4rem;}
+.score-info{color:var(--muted);font-size:0.875rem;margin-bottom:2rem;}
+.score-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:0.8rem;margin-bottom:2rem;
+}
+.score-box{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1rem 0.8rem;text-align:center;
+}
+.score-box .sv{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:0.2rem;}
+.score-box .sl{font-size:0.72rem;color:var(--muted);letter-spacing:0.04em;}
+.res-actions{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;}
+
+.review-label{
+  font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;
+  margin-bottom:1rem;color:var(--muted);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.res-card{
+  background:var(--surface);
+  border-radius:16px;padding:1.5rem;
+  margin-bottom:0.8rem;
+  border-left:3px solid;
+}
+.res-card.correct{border-left-color:var(--green);}
+.res-card.wrong{border-left-color:var(--red);}
+.res-card.skipped{border-left-color:#333;}
+.res-card-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:0.8rem;
+}
+.res-q{font-size:0.95rem;line-height:1.6;margin-bottom:0.8rem;}
+.res-opt{
+  padding:0.5rem 0.9rem;border-radius:8px;
+  font-size:0.83rem;margin-top:0.3rem;border:1px solid transparent;
+}
+.res-opt.c{background:rgba(34,212,142,0.1);border-color:rgba(34,212,142,0.3);color:var(--green);}
+.res-opt.w{background:rgba(255,77,109,0.1);border-color:rgba(255,77,109,0.3);color:var(--red);}
+.badge{
+  display:inline-flex;align-items:center;gap:0.3rem;
+  padding:0.25rem 0.7rem;border-radius:20px;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.04em;
+}
+.badge-c{background:rgba(34,212,142,0.12);color:var(--green);}
+.badge-w{background:rgba(255,77,109,0.12);color:var(--red);}
+.badge-s{background:rgba(255,255,255,0.06);color:var(--muted);}
+
+/* BM MODAL */
+.bm-item{
+  background:rgba(255,255,255,0.04);
+  border-radius:10px;padding:1rem;
+  margin-bottom:0.7rem;
+  border-left:3px solid rgba(245,200,66,0.5);
+}
+.bm-sub{font-size:0.72rem;color:var(--muted);margin-bottom:0.4rem;}
+.bm-q{font-size:0.875rem;font-weight:500;margin-bottom:0.4rem;}
+.bm-ans{font-size:0.78rem;color:var(--green);}
+
+/* HELP */
+.faq-item{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem;
+  margin-bottom:0.8rem;
+}
+.faq-item h4{color:var(--accent);font-size:0.9rem;margin-bottom:0.4rem;font-weight:600;}
+.faq-item p{color:var(--muted);font-size:0.83rem;line-height:1.6;}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(124,92,252,0.3);border-radius:3px;}
+
+@media(max-width:640px){
+  nav{padding:1rem;}
+  .dash-body,.questions-panel{padding:1rem;}
+  .hero h1{letter-spacing:-1px;}
+  .config-box{padding:1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HOME ==================== -->
+<div id="home" class="page active">
+  <nav>
+    <div class="logo">
+      <span class="logo-vit">VIT</span><span class="logo-elligence">elligence</span><div class="logo-dot"></div>
+    </div>
+    <div class="nav-links">
+      <button class="btn btn-ghost" onclick="showModal('help-modal')">Help</button>
+      <button class="btn btn-ghost" onclick="showModal('login-modal')">Log In</button>
+      <button class="btn btn-primary" onclick="showModal('signup-modal')">Sign Up →</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-badge">VIT Knowledge Challenge Platform</div>
+    <h1>
+      <span class="line1">Sharpen Your Mind.</span>
+      <span class="line2">Master Every Subject.</span>
+    </h1>
+    <p class="hero-desc">Adaptive timed quizzes across DSA, DBMS, Probability, Chemistry, DLD & OS. Shuffle-powered. Bookmark-ready. Results in seconds.</p>
+    <div class="hero-actions">
+      <button class="btn-hero-primary" onclick="showModal('signup-modal')">🚀 Start Quizzing Free</button>
+      <button class="btn-hero-sec" onclick="showModal('login-modal')">Log In</button>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-item"><div class="stat-num">6</div><div class="stat-lbl">SUBJECTS</div></div>
+      <div class="stat-item"><div class="stat-num">200+</div><div class="stat-lbl">QUESTIONS</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">DIFFICULTY LEVELS</div></div>
+      <div class="stat-item"><div class="stat-num">∞</div><div class="stat-lbl">SHUFFLED EVERY TIME</div></div>
+    </div>
+    <div class="features-row">
+      <div class="feature-pill"><span>⏱️</span> Live Countdown Timer</div>
+      <div class="feature-pill"><span>🔖</span> Smart Bookmarks</div>
+      <div class="feature-pill"><span>📊</span> Instant Analytics</div>
+      <div class="feature-pill"><span>🎯</span> Negative Marking</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DASHBOARD ==================== -->
+<div id="dashboard" class="page">
+  <div class="dash-header">
+    <div>
+      <div class="dash-title">Choose Your Subject</div>
+      <div class="dash-subtitle" id="welcome-msg">Welcome back!</div>
+    </div>
+    <div class="dash-actions">
+      <button class="btn btn-ghost" onclick="showBookmarks()">🔖 Bookmarks <span style="color:var(--accent);font-weight:700;" id="bm-count">0</span></button>
+      <button class="btn btn-danger" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+  <div class="dash-body">
+    <div class="section-label">Select a subject to begin</div>
+    <div class="subjects-grid">
+      <div class="subject-card" data-color="purple" onclick="selectSubject('DSA')">
+        <div class="s-icon">🌳</div>
+        <div class="s-name">Data Structures & Algorithms</div>
+        <div class="s-desc">Arrays, Trees, Graphs, Sorting, Dynamic Programming</div>
+        <div class="s-tag tag-purple">DSA</div>
+      </div>
+      <div class="subject-card" data-color="pink" onclick="selectSubject('DBMS')">
+        <div class="s-icon">🗄️</div>
+        <div class="s-name">Database Management</div>
+        <div class="s-desc">SQL, Normalization, Transactions, Indexing, Joins</div>
+        <div class="s-tag tag-pink">DBMS</div>
+      </div>
+      <div class="subject-card" data-color="cyan" onclick="selectSubject('Probability')">
+        <div class="s-icon">🎲</div>
+        <div class="s-name">Probability & Statistics</div>
+        <div class="s-desc">Distributions, Bayes' Theorem, Expectation, CLT</div>
+        <div class="s-tag tag-cyan">PROBABILITY</div>
+      </div>
+      <div class="subject-card" data-color="gold" onclick="selectSubject('Chemistry')">
+        <div class="s-icon">⚗️</div>
+        <div class="s-name">Chemistry</div>
+        <div class="s-desc">Organic, Inorganic, Thermodynamics, Bonding</div>
+        <div class="s-tag tag-gold">CHEMISTRY</div>
+      </div>
+      <div class="subject-card" data-color="green" onclick="selectSubject('DLD')">
+        <div class="s-icon">🔌</div>
+        <div class="s-name">Digital Logic Design</div>
+        <div class="s-desc">Gates, Flip-flops, FSM, K-Map Minimization</div>
+        <div class="s-tag tag-green">DLD</div>
+      </div>
+      <div class="subject-card" data-color="red" onclick="selectSubject('OS')">
+        <div class="s-icon">💻</div>
+        <div class="s-name">Operating Systems</div>
+        <div class="s-desc">Scheduling, Memory, Deadlocks, File Systems</div>
+        <div class="s-tag tag-red">OS</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONFIG ==================== -->
+<div id="quiz-config" class="page">
+  <div class="config-box">
+    <button class="config-back" onclick="showPage('dashboard')">← Back to Subjects</button>
+    <div class="config-title">Configure Quiz</div>
+    <div class="config-sub" id="config-sub-label">Subject: <strong>DSA</strong></div>
+    <div class="opt-group">
+      <div class="opt-group-label">Number of Questions</div>
+      <div class="opt-row">
+        <button class="opt-btn" onclick="selectOpt(this,'qcount','15')">15 Questions</button>
+        <button class="opt-btn" onclick="selectOpt(this,'qcount','30')">30 Questions</button>
+        <button class="opt-btn" onclick="selectOpt(this,'qcount','50')">50 Questions</button>
+      </div>
+    </div>
+    <div class="opt-group">
+      <div class="opt-group-label">Difficulty Level</div>
+      <div class="opt-row">
+        <button class="opt-btn" onclick="selectOpt(this,'diff','Easy')">🟢 Easy</button>
+        <button class="opt-btn" onclick="selectOpt(this,'diff','Medium')">🟡 Medium</button>
+        <button class="opt-btn" onclick="selectOpt(this,'diff','Hard')">🔴 Hard</button>
+        <button class="opt-btn" onclick="selectOpt(this,'diff','Mixed')">🌈 Mixed</button>
+      </div>
+    </div>
+    <div class="config-error" id="config-error">⚠ Please select both options above.</div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="startQuiz()">Start Quiz →</button>
+  </div>
+</div>
+
+<!-- ==================== QUIZ ==================== -->
+<div id="quiz-page" class="page">
+  <div class="quiz-topbar">
+    <div class="quiz-meta">
+      <div class="meta-pill">📚 <strong id="qz-subject">DSA</strong></div>
+      <div class="meta-pill">🎯 <strong id="qz-diff">Medium</strong></div>
+      <div class="meta-pill">Progress <strong id="qz-progress">0/0</strong></div>
+      <div class="meta-pill">🔖 <strong id="qz-bm">0</strong></div>
+    </div>
+    <div class="timer-wrap">
+      <span style="font-size:0.8rem;color:var(--muted);">⏱</span>
+      <div class="timer" id="timer">00:00</div>
+    </div>
+    <button class="btn btn-primary" onclick="confirmSubmit()">Submit Quiz</button>
+  </div>
+  <div class="quiz-body">
+    <div class="questions-panel" id="questions-panel"></div>
+  </div>
+  <div class="q-nav-bar" id="q-nav">
+    <div style="font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:1rem;width:100%;justify-content:center;flex-wrap:wrap;" id="q-nav-inner"></div>
+  </div>
+  <div style="background:rgba(14,14,28,0.97);border-top:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;">
+    <button class="btn btn-ghost" onclick="showBookmarks()">🔖 View Bookmarks (<span id="qz-bm2">0</span>)</button>
+    <button class="btn-hero-primary" onclick="confirmSubmit()" style="padding:0.8rem 2rem;font-size:0.95rem;border-radius:12px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">✅ Submit & See Results</button>
+  </div>
+</div>
+
+<!-- ==================== RESULTS ==================== -->
+<div id="results-page" class="page">
+  <div class="results-wrap">
+    <div class="score-hero">
+      <div class="score-ring" id="score-ring">
+        <div class="score-pct" id="score-pct">0%</div>
+        <div class="score-grade" id="score-grade">—</div>
+      </div>
+      <div class="score-title" id="score-title">Results</div>
+      <div class="score-info" id="score-info"></div>
+      <div class="score-grid">
+        <div class="score-box"><div class="sv" style="color:var(--green)" id="r-correct">0</div><div class="sl">CORRECT</div></div>
+        <div class="score-box"><div class="sv" style="color:var(--red)" id="r-wrong">0</div><div class="sl">WRONG</div></div>
+        <div class="score-box"><div class="sv" style="color:var(--muted)" id="r-skip">0</div><div class="sl">SKIPPED</div></div>
+        <div class="score-box"><div class="sv" style="color:var(--accent)" id="r-marks">0</div><div class="sl">MARKS</div></div>
+        <div class="score-box"><div class="sv" style="color:var(--gold)" id="r-time">0s</div><div class="sl">TIME</div></div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" onclick="showPage('dashboard')">🏠 Dashboard</button>
+        <button class="btn btn-outline" onclick="showPage('quiz-config')">🔄 Retry</button>
+        <button class="btn btn-ghost" onclick="showBookmarks()">🔖 Bookmarks</button>
+      </div>
+    </div>
+    <div id="review-section"></div>
+  </div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+<!-- Login -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-title">Welcome back 👋</div>
+      <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
+    </div>
+    <div id="login-msg"></div>
+    <div class="form-group"><label>EMAIL ADDRESS</label><input type="email" id="login-email" placeholder="you@vituniversity.ac.in"></div>
+    <div class="form-group"><label>PASSWORD</label><input type="password" id="login-pass" placeholder="••••••••"></div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Log In →</button>
+    <div class="form-switch">New to VITelligence? <a onclick="switchModal('login-modal','signup-modal')">Create account</a></div>
+  </div>
+</div>
+
+<!-- Signup -->
+<div class="modal-overlay" id="signup-modal">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-title">Join VITelligence ✦</div>
+      <button class="modal-close" onclick="closeModal('signup-modal')">✕</button>
+    </div>
+    <div id="signup-msg"></div>
+    <div class="form-group"><label>FULL NAME</label><input type="text" id="signup-name" placeholder="Your Name"></div>
+    <div class="form-group"><label>EMAIL</label><input type="email" id="signup-email" placeholder="you@vituniversity.ac.in"></div>
+    <div class="form-group"><label>PASSWORD</label><input type="password" id="signup-pass" placeholder="Min. 6 characters"></div>
+    <button class="btn btn-primary btn-full" onclick="doSignup()">Create Account →</button>
+    <div class="form-switch">Already have an account? <a onclick="switchModal('signup-modal','login-modal')">Log in</a></div>
+  </div>
+</div>
+
+<!-- Help -->
+<div class="modal-overlay" id="help-modal">
+  <div class="modal" style="max-width:580px;max-height:85vh;overflow-y:auto;">
+    <div class="modal-top">
+      <div class="modal-title">Help Center ❓</div>
+      <button class="modal-close" onclick="closeModal('help-modal')">✕</button>
+    </div>
+    <div class="faq-item"><h4>How do I start a quiz?</h4><p>Sign up or log in, pick a subject, choose your question count and difficulty, then hit Start Quiz.</p></div>
+    <div class="faq-item"><h4>How does the timer work?</h4><p>1 minute per question is allocated. Timer turns gold at 25% remaining and red at 10%. Quiz auto-submits when time expires.</p></div>
+    <div class="faq-item"><h4>What is bookmarking?</h4><p>Click ☆ Bookmark on any question to save it. View all bookmarks during or after the quiz — they persist across sessions.</p></div>
+    <div class="faq-item"><h4>Are questions randomized?</h4><p>Yes — questions AND answer options are shuffled every single time you start a quiz.</p></div>
+    <div class="faq-item"><h4>How is scoring calculated?</h4><p>+4 marks for correct, −1 for wrong (negative marking), 0 for skipped. Pass requires ≥40%.</p></div>
+    <div class="faq-item"><h4>Which subjects are available?</h4><p>DSA, DBMS, Probability, Chemistry, DLD, and Operating Systems — more coming soon.</p></div>
+    <button class="btn btn-primary btn-full" style="margin-top:0.5rem;" onclick="closeModal('help-modal')">Got it!</button>
+  </div>
+</div>
+
+<!-- Bookmarks -->
+<div class="modal-overlay" id="bookmarks-modal">
+  <div class="modal" style="max-width:600px;max-height:80vh;overflow-y:auto;">
+    <div class="modal-top">
+      <div class="modal-title">🔖 Bookmarks</div>
+      <button class="modal-close" onclick="closeModal('bookmarks-modal')">✕</button>
+    </div>
+    <div id="bookmarks-list"></div>
+  </div>
+</div>
+
+<!-- Confirm Submit -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal" style="max-width:380px;text-align:center;">
+    <div class="modal-title" style="margin-bottom:0.8rem;">Submit Quiz? 🏁</div>
+    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1.5rem;line-height:1.6;" id="confirm-msg"></p>
+    <div style="display:flex;gap:0.8rem;justify-content:center;">
+      <button class="btn btn-ghost" onclick="closeModal('confirm-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitQuiz()">Yes, Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ STATE ============ */
+let users = JSON.parse(localStorage.getItem('vi_users')||'[]');
+let currentUser = null;
+let bookmarks = JSON.parse(localStorage.getItem('vi_bookmarks')||'[]');
+let quizState = {subject:'',diff:'',count:0,questions:[],answers:{},startTime:null,timerInterval:null,timeLimit:0,elapsed:0};
+let cfg = {qcount:null,diff:null};
+
+/* ============ QUESTION BANK ============ */
+const QB = {
+  DSA:[
+    {q:"What is the time complexity of Binary Search?",opts:["O(n)","O(log n)","O(n log n)","O(1)"],ans:1,diff:"Easy"},
+    {q:"Which data structure uses LIFO order?",opts:["Queue","Stack","Linked List","Tree"],ans:1,diff:"Easy"},
+    {q:"Worst-case time complexity of QuickSort?",opts:["O(n log n)","O(n²)","O(n)","O(log n)"],ans:1,diff:"Medium"},
+    {q:"In a max-heap, the largest element is at?",opts:["Leaf node","Middle node","Root","Any node"],ans:2,diff:"Easy"},
+    {q:"Space complexity of Merge Sort?",opts:["O(1)","O(log n)","O(n)","O(n²)"],ans:2,diff:"Medium"},
+    {q:"Which traversal visits Root → Left → Right?",opts:["Inorder","Postorder","Preorder","Level-order"],ans:2,diff:"Easy"},
+    {q:"Which data structure is used in BFS?",opts:["Stack","Queue","Heap","Graph"],ans:1,diff:"Easy"},
+    {q:"AVL tree max height difference between subtrees?",opts:["0","1","2","3"],ans:1,diff:"Medium"},
+    {q:"Average time complexity of HashMap lookup?",opts:["O(n)","O(log n)","O(1)","O(n²)"],ans:2,diff:"Easy"},
+    {q:"Dijkstra's algorithm solves?",opts:["Sorting","Shortest Path","Max Flow","MST"],ans:1,diff:"Medium"},
+    {q:"Which sort has best-case O(n)?",opts:["Selection Sort","Bubble Sort","Merge Sort","Quick Sort"],ans:1,diff:"Medium"},
+    {q:"A graph with no cycles is called?",opts:["Multigraph","Tree / DAG","Complete Graph","Bipartite"],ans:1,diff:"Easy"},
+    {q:"Kruskal's algorithm finds?",opts:["Shortest Path","Max Spanning Tree","Min Spanning Tree","Topological Sort"],ans:2,diff:"Medium"},
+    {q:"Floyd-Warshall solves?",opts:["Single-source shortest path","All-pairs shortest path","MST","SCC"],ans:1,diff:"Hard"},
+    {q:"Memoization in dynamic programming means?",opts:["Sorting subproblems","Caching subproblem results","Equal division","Greedy picks"],ans:1,diff:"Medium"},
+    {q:"Height of a balanced BST with n nodes?",opts:["O(n)","O(n²)","O(log n)","O(1)"],ans:2,diff:"Medium"},
+    {q:"Topological sort applies to?",opts:["Undirected graphs","Cyclic graphs","Directed Acyclic Graphs","Weighted graphs"],ans:2,diff:"Medium"},
+    {q:"Tail recursion means?",opts:["Recursion in a loop","Recursive call is the last operation","Multiple recursive calls","No base case"],ans:1,diff:"Hard"},
+    {q:"Which traversal gives sorted order for BST?",opts:["Preorder","Postorder","Inorder","Level-order"],ans:2,diff:"Easy"},
+    {q:"What does 'amortized O(1)' mean for dynamic arrays?",opts:["Every insert is O(1)","Average insert cost over many ops is O(1)","Insert is always O(n)","Only first insert is O(1)"],ans:1,diff:"Hard"},
+  ],
+  DBMS:[
+    {q:"ACID stands for?",opts:["Atomicity, Consistency, Isolation, Durability","Access, Control, Index, Data","Aggregate, Compile, Integrate, Deploy","Add, Create, Insert, Delete"],ans:0,diff:"Easy"},
+    {q:"SQL command to retrieve data?",opts:["INSERT","UPDATE","SELECT","DELETE"],ans:2,diff:"Easy"},
+    {q:"Primary key characteristic?",opts:["Can be NULL","Uniquely identifies each record","Foreign reference","Index key"],ans:1,diff:"Easy"},
+    {q:"Normalization is the process of?",opts:["Increasing redundancy","Reducing redundancy","Deleting records","Encrypting data"],ans:1,diff:"Easy"},
+    {q:"3NF requires non-prime attributes to be?",opts:["Transitively dependent on key","Independent of key","Non-transitively dependent on primary key","Part of key"],ans:2,diff:"Medium"},
+    {q:"Deadlock in DBMS occurs when?",opts:["Too many queries","Two transactions wait for each other indefinitely","Index missing","Table full"],ans:1,diff:"Medium"},
+    {q:"A view in SQL is?",opts:["A physical table","A virtual table based on a query","An index","A stored procedure"],ans:1,diff:"Medium"},
+    {q:"FULL OUTER JOIN returns?",opts:["Only matching rows","All left rows + matching right","All right rows + matching left","All rows from both tables"],ans:3,diff:"Medium"},
+    {q:"Denormalization means?",opts:["Removing all tables","Adding redundancy for performance","Encrypting columns","Deleting foreign keys"],ans:1,diff:"Hard"},
+    {q:"Which isolation level prevents dirty reads?",opts:["Read Uncommitted","Read Committed","Repeatable Read","Serializable"],ans:1,diff:"Hard"},
+    {q:"B+ Trees are primarily used for?",opts:["Sorting rows","Indexing and range queries","Storing BLOBs","Encryption"],ans:1,diff:"Medium"},
+    {q:"DDL stands for?",opts:["Data Definition Language","Data Display Language","Dynamic Data Logic","Database Dump Language"],ans:0,diff:"Easy"},
+    {q:"Foreign key enforces?",opts:["Uniqueness","Referential Integrity","Null constraints","Range checks"],ans:1,diff:"Easy"},
+    {q:"BCNF is stricter than?",opts:["1NF","2NF","3NF","4NF"],ans:2,diff:"Hard"},
+    {q:"Command to remove a table permanently?",opts:["DELETE","DROP","TRUNCATE","REMOVE"],ans:1,diff:"Easy"},
+  ],
+  Probability:[
+    {q:"P(A∪B) = P(A)+P(B)−P(A∩B) is called?",opts:["Bayes Theorem","Conditional Probability","Addition Rule","Multiplication Rule"],ans:2,diff:"Easy"},
+    {q:"If P(A)=0.4, P(B)=0.3, independent — P(A∩B)?",opts:["0.7","0.12","0.1","0.3"],ans:1,diff:"Easy"},
+    {q:"Expected value of a fair die roll?",opts:["3","3.5","4","2.5"],ans:1,diff:"Easy"},
+    {q:"Bayes' theorem relates?",opts:["Mean and variance","Conditional and marginal probabilities","Moments and cumulants","Events and sample space"],ans:1,diff:"Medium"},
+    {q:"Normal distribution is symmetric about its?",opts:["Variance","Standard deviation","Mean (= Median = Mode)","Skewness"],ans:2,diff:"Easy"},
+    {q:"Variance of X = ?",opts:["E[X]","E[X²]","E[X²] − (E[X])²","(E[X])²"],ans:2,diff:"Medium"},
+    {q:"Which distribution models events in fixed time?",opts:["Binomial","Normal","Poisson","Geometric"],ans:2,diff:"Medium"},
+    {q:"If A and B are mutually exclusive, P(A∩B)?",opts:["P(A)·P(B)","1","0","P(A)+P(B)"],ans:2,diff:"Easy"},
+    {q:"Standard deviation is the ___ of variance.",opts:["Square","Square root","Reciprocal","Cube root"],ans:1,diff:"Easy"},
+    {q:"Central Limit Theorem: sample means approach?",opts:["Uniform","Normal","Poisson","Exponential"],ans:1,diff:"Medium"},
+    {q:"P(A|B) = P(A∩B)/P(B) is?",opts:["Joint probability","Marginal probability","Conditional probability","Complement"],ans:2,diff:"Easy"},
+    {q:"Mean of Binomial(n, p)?",opts:["np(1−p)","np","n/p","p/n"],ans:1,diff:"Medium"},
+    {q:"Most affected by outliers?",opts:["Mode","Median","Mean","Range"],ans:2,diff:"Easy"},
+    {q:"Uniform distribution on [a,b] has mean?",opts:["(b−a)/2","(a+b)/2","ab","b−a"],ans:1,diff:"Medium"},
+    {q:"Law of Total Probability requires a ___ of sample space.",opts:["Subset","Partition","Union","Complement"],ans:1,diff:"Hard"},
+  ],
+  Chemistry:[
+    {q:"Atomic number of Carbon?",opts:["6","12","8","4"],ans:0,diff:"Easy"},
+    {q:"Which bond involves sharing electrons?",opts:["Ionic","Covalent","Metallic","Hydrogen"],ans:1,diff:"Easy"},
+    {q:"pH of neutral solution at 25°C?",opts:["0","7","14","1"],ans:1,diff:"Easy"},
+    {q:"Avogadro's number ≈?",opts:["6.022×10²³","6.022×10¹⁰","3.14×10²³","1.6×10⁻¹⁹"],ans:0,diff:"Easy"},
+    {q:"PV = nRT is called?",opts:["Boyle's Law","Charles' Law","Ideal Gas Law","Dalton's Law"],ans:2,diff:"Easy"},
+    {q:"Oxidation involves?",opts:["Gain of electrons","Loss of electrons","Gain of protons","Loss of neutrons"],ans:1,diff:"Easy"},
+    {q:"SI unit of amount of substance?",opts:["Gram","Kilogram","Mole","Liter"],ans:2,diff:"Easy"},
+    {q:"Highest electronegativity element?",opts:["Oxygen","Chlorine","Fluorine","Nitrogen"],ans:2,diff:"Medium"},
+    {q:"Hess's Law is related to?",opts:["Entropy","Enthalpy changes","Reaction rate","Equilibrium constant"],ans:1,diff:"Medium"},
+    {q:"Le Chatelier's principle applies to?",opts:["Irreversible reactions","Chemical equilibrium","Nuclear reactions","Electrolysis"],ans:1,diff:"Medium"},
+    {q:"Molecular formula of Benzene?",opts:["C₆H₁₂","C₆H₆","C₆H₁₄","C₃H₆"],ans:1,diff:"Easy"},
+    {q:"SN2 reactions proceed with?",opts:["Retention","Racemization","Inversion of configuration","No stereochemical effect"],ans:2,diff:"Hard"},
+    {q:"Quantum number determining orbital shape?",opts:["Principal (n)","Azimuthal (l)","Magnetic (m)","Spin (s)"],ans:1,diff:"Medium"},
+    {q:"Entropy (S) measures?",opts:["Energy content","Temperature","Disorder / randomness","Pressure"],ans:2,diff:"Medium"},
+    {q:"Buffer solutions resist changes in?",opts:["Temperature","Volume","pH","Pressure"],ans:2,diff:"Medium"},
+  ],
+  DLD:[
+    {q:"Number of inputs in a half adder?",opts:["1","2","3","4"],ans:1,diff:"Easy"},
+    {q:"XOR output is 1 when?",opts:["Both inputs are 1","Both inputs are 0","Inputs differ","Both inputs same"],ans:2,diff:"Easy"},
+    {q:"NAND is universal because?",opts:["It has two inputs","Any Boolean function can be built with only NANDs","Output 0 when both 1","It is cheap"],ans:1,diff:"Medium"},
+    {q:"Flip-flops needed for a mod-8 counter?",opts:["2","3","4","8"],ans:1,diff:"Medium"},
+    {q:"Multiplexer is also called?",opts:["Decoder","Encoder","Data Selector","Comparator"],ans:2,diff:"Easy"},
+    {q:"De Morgan: complement of A·B?",opts:["A·B","A'+B'","A+B","A'·B'"],ans:1,diff:"Medium"},
+    {q:"D flip-flop output Q = ?",opts:["Q_prev","D at clock edge","~D","Always 0"],ans:1,diff:"Easy"},
+    {q:"K-map is used for?",opts:["Boolean simplification","Flip-flop design","Counter design","Adder design"],ans:0,diff:"Easy"},
+    {q:"In 2's complement, −5 in 8-bit is?",opts:["11111010","11111011","00000101","10000101"],ans:1,diff:"Hard"},
+    {q:"Finite State Machine has?",opts:["Infinite states","Fixed number of states","Unlimited inputs","No outputs"],ans:1,diff:"Easy"},
+    {q:"NOT(A AND B) equals?",opts:["A OR B","NOT A AND NOT B","NOT A OR NOT B (NAND)","A AND B"],ans:2,diff:"Medium"},
+    {q:"Mealy machine output depends on?",opts:["Only current state","Only input","Current state AND input","Next state"],ans:2,diff:"Hard"},
+    {q:"Binary of decimal 13?",opts:["1011","1101","1100","1001"],ans:1,diff:"Easy"},
+    {q:"Priority encoder gives output based on?",opts:["Lowest active input","Highest priority active input","Sum of inputs","First input"],ans:1,diff:"Medium"},
+    {q:"Number of AND gates in 4-to-16 decoder?",opts:["4","8","16","32"],ans:2,diff:"Hard"},
+  ],
+  OS:[
+    {q:"Which scheduling can cause starvation?",opts:["Round Robin","FCFS","Priority Scheduling","SJF Non-preemptive"],ans:2,diff:"Medium"},
+    {q:"'Waiting' state process is waiting for?",opts:["CPU","Memory","I/O or event","User input only"],ans:2,diff:"Easy"},
+    {q:"Theoretically lowest page fault rate?",opts:["FIFO","LRU","Optimal (Belady's)","Clock"],ans:2,diff:"Medium"},
+    {q:"Deadlock requires which 4 conditions simultaneously?",opts:["Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait","Starvation, Priority, Queue, Lock","Semaphore, Mutex, Lock, Flag","CPU, Memory, I/O, Network"],ans:0,diff:"Medium"},
+    {q:"Semaphore is used for?",opts:["Memory allocation","Process synchronization","File management","Scheduling"],ans:1,diff:"Easy"},
+    {q:"Best Fit memory allocation leaves?",opts:["Largest leftover hole","Smallest leftover hole","No leftover","Random leftover"],ans:1,diff:"Medium"},
+    {q:"Thrashing occurs when?",opts:["CPU is idle","Process spends more time paging than executing","Memory over-allocated","Too many processes terminate"],ans:1,diff:"Hard"},
+    {q:"fork() system call creates?",opts:["A thread","A child process","A file","A socket"],ans:1,diff:"Easy"},
+    {q:"Best scheduling for time-sharing systems?",opts:["FCFS","SJF","Round Robin","Priority"],ans:2,diff:"Medium"},
+    {q:"Critical section problem requires?",opts:["Mutual exclusion, Progress, Bounded waiting","Only mutual exclusion","Semaphores only","Locks and flags"],ans:0,diff:"Medium"},
+    {q:"Virtual memory allows?",opts:["Programs larger than physical memory to run","Faster CPU","Unlimited RAM","Direct disk access"],ans:0,diff:"Easy"},
+    {q:"Belady's anomaly occurs with?",opts:["LRU","Optimal","FIFO","Clock"],ans:2,diff:"Hard"},
+    {q:"Context switch involves?",opts:["Changing CPU speed","Saving and restoring process state","Terminating a process","Allocating memory"],ans:1,diff:"Easy"},
+    {q:"Banker's algorithm is used for?",opts:["Memory allocation","Deadlock avoidance","Scheduling","Page replacement"],ans:1,diff:"Medium"},
+    {q:"Swapping in OS means?",opts:["Exchanging data between CPUs","Moving processes between RAM and disk","Switching threads","Changing scheduling algorithm"],ans:1,diff:"Medium"},
+  ]
+};
+
+/* ============ UTILS ============ */
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function showModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function switchModal(a,b){closeModal(a);showModal(b);}
+
+/* ============ AUTH ============ */
+function doSignup(){
+  const name=document.getElementById('signup-name').value.trim();
+  const email=document.getElementById('signup-email').value.trim();
+  const pass=document.getElementById('signup-pass').value;
+  const msg=document.getElementById('signup-msg');
+  if(!name||!email||!pass){showMsg(msg,'error','All fields are required.');return;}
+  if(pass.length<6){showMsg(msg,'error','Password must be at least 6 characters.');return;}
+  if(users.find(u=>u.email===email)){showMsg(msg,'error','Email already registered. Log in instead.');return;}
+  users.push({name,email,pass});
+  localStorage.setItem('vi_users',JSON.stringify(users));
+  showMsg(msg,'success','Account created! Taking you in...');
+  setTimeout(()=>{currentUser={name,email};loginSuccess();},900);
+}
+function doLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-pass').value;
+  const msg=document.getElementById('login-msg');
+  const user=users.find(u=>u.email===email&&u.pass===pass);
+  if(!user){showMsg(msg,'error','Incorrect email or password.');return;}
+  currentUser={name:user.name,email:user.email};
+  showMsg(msg,'success','Login successful!');
+  setTimeout(loginSuccess,700);
+}
+function loginSuccess(){
+  closeModal('login-modal');closeModal('signup-modal');
+  document.getElementById('welcome-msg').textContent=`Welcome, ${currentUser.name}! Pick a subject to begin. ✦`;
+  updateBmCount();showPage('dashboard');
+}
+function logout(){
+  if(quizState.timerInterval)clearInterval(quizState.timerInterval);
+  currentUser=null;showPage('home');
+}
+function showMsg(el,type,text){el.className='msg '+type;el.textContent=text;}
+
+/* ============ SUBJECT & CONFIG ============ */
+function selectSubject(sub){
+  quizState.subject=sub;cfg={qcount:null,diff:null};
+  document.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('config-sub-label').innerHTML=`Subject: <strong>${sub}</strong>`;
+  document.getElementById('config-error').style.display='none';
+  showPage('quiz-config');
+}
+function selectOpt(btn,key,val){
+  document.querySelectorAll(`[onclick*="'${key}'"]`).forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');cfg[key]=val;
+}
+
+/* ============ START QUIZ ============ */
+function startQuiz(){
+  if(!cfg.qcount||!cfg.diff){document.getElementById('config-error').style.display='block';return;}
+  document.getElementById('config-error').style.display='none';
+  const count=parseInt(cfg.qcount),diff=cfg.diff,sub=quizState.subject;
+  let pool=[...(QB[sub]||[])];
+  if(diff!=='Mixed')pool=pool.filter(q=>q.diff===diff);
+  if(pool.length===0)pool=[...(QB[sub]||[])];
+  pool=shuffle(pool);
+  let qs=[];while(qs.length<count)qs=qs.concat(pool);
+  qs=qs.slice(0,count).map((q,i)=>{
+    const shuffledOpts=shuffle(q.opts.map((o,oi)=>({text:o,orig:oi})));
+    return{...q,id:i,opts:shuffledOpts,ans:shuffledOpts.findIndex(o=>o.orig===q.ans)};
+  });
+  quizState={...quizState,diff,count,questions:qs,answers:{},elapsed:0,timeLimit:count*60};
+  document.getElementById('qz-subject').textContent=sub;
+  document.getElementById('qz-diff').textContent=diff;
+  renderQuiz();startTimer(count*60);showPage('quiz-page');
+}
+
+/* ============ RENDER QUIZ ============ */
+function renderQuiz(){
+  const panel=document.getElementById('questions-panel');
+  const navInner=document.getElementById('q-nav-inner');
+  const qs=quizState.questions;
+  panel.innerHTML='';navInner.innerHTML='';
+  qs.forEach((q,i)=>{
+    const isBm=bookmarks.some(b=>b.qKey===bKey(q));
+    const card=document.createElement('div');
+    card.className='q-card'+(isBm?' bookmarked':'');
+    card.id=`qc-${i}`;
+    card.innerHTML=`
+      <div class="q-meta">
+        <div class="q-num">Q${i+1} / ${qs.length} <span class="diff-badge diff-${q.diff}">${q.diff}</span></div>
+        <button class="bm-btn ${isBm?'active':''}" id="bmbtn-${i}" onclick="toggleBm(${i})">${isBm?'🔖 Saved':'☆ Bookmark'}</button>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts-list" id="opts-${i}">
+        ${q.opts.map((o,oi)=>`
+          <div class="opt-item ${quizState.answers[i]===oi?'selected':''}" onclick="pickAns(${i},${oi})" id="opt-${i}-${oi}">
+            <div class="opt-letter">${String.fromCharCode(65+oi)}</div>
+            <span>${o.text}</span>
+          </div>`).join('')}
+      </div>`;
+    panel.appendChild(card);
+
+    const dot=document.createElement('div');
+    dot.className='q-dot'+(quizState.answers[i]!==undefined?' answered':'')+(isBm?' bm':'');
+    dot.id=`qdot-${i}`;dot.textContent=i+1;
+    dot.title=`Q${i+1}`;
+    dot.onclick=()=>document.getElementById(`qc-${i}`).scrollIntoView({behavior:'smooth',block:'start'});
+    navInner.appendChild(dot);
+  });
+  updateProgress();
+}
+
+function pickAns(qi,oi){
+  quizState.answers[qi]=oi;
+  document.querySelectorAll(`#opts-${qi} .opt-item`).forEach((el,i)=>el.classList.toggle('selected',i===oi));
+  const dot=document.getElementById(`qdot-${qi}`);if(dot)dot.classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress(){
+  const ans=Object.keys(quizState.answers).length,total=quizState.questions.length;
+  document.getElementById('qz-progress').textContent=`${ans}/${total}`;
+  const bmc=bookmarks.filter(b=>b.subject===quizState.subject).length;
+  document.getElementById('qz-bm').textContent=bmc;
+  document.getElementById('qz-bm2').textContent=bmc;
+  updateBmCount();
+}
+
+/* ============ BOOKMARKS ============ */
+function bKey(q){return`${quizState.subject}_${q.q.slice(0,30)}`;}
+function toggleBm(qi){
+  const q=quizState.questions[qi];
+  const key=bKey(q);
+  const idx=bookmarks.findIndex(b=>b.qKey===key);
+  if(idx>=0)bookmarks.splice(idx,1);
+  else bookmarks.push({qKey:key,subject:quizState.subject,question:q.q,opts:q.opts.map(o=>o.text),ans:q.ans});
+  localStorage.setItem('vi_bookmarks',JSON.stringify(bookmarks));
+  const isBm=idx<0;
+  const card=document.getElementById(`qc-${qi}`);
+  const btn=document.getElementById(`bmbtn-${qi}`);
+  const dot=document.getElementById(`qdot-${qi}`);
+  if(card)card.classList.toggle('bookmarked',isBm);
+  if(btn){btn.classList.toggle('active',isBm);btn.textContent=isBm?'🔖 Saved':'☆ Bookmark';}
+  if(dot)dot.classList.toggle('bm',isBm);
+  updateProgress();
+}
+function showBookmarks(){
+  const list=document.getElementById('bookmarks-list');
+  if(!bookmarks.length){list.innerHTML='<p style="color:var(--muted);text-align:center;padding:2rem 0;">No bookmarks yet. Bookmark questions during a quiz!</p>';}
+  else{
+    list.innerHTML=bookmarks.map((b,i)=>`
+      <div class="bm-item">
+        <div class="bm-sub">${b.subject} • #${i+1}</div>
+        <div class="bm-q">${b.question}</div>
+        ${b.opts?`<div class="bm-ans">✓ ${b.opts[b.ans]}</div>`:''}
+        <button onclick="removeBm('${b.qKey}')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:0.75rem;margin-top:0.5rem;font-family:'DM Sans',sans-serif;">Remove</button>
+      </div>`).join('');
+  }
+  showModal('bookmarks-modal');
+}
+function removeBm(key){
+  const idx=bookmarks.findIndex(b=>b.qKey===key);
+  if(idx>=0)bookmarks.splice(idx,1);
+  localStorage.setItem('vi_bookmarks',JSON.stringify(bookmarks));
+  showBookmarks();updateBmCount();
+}
+function updateBmCount(){document.getElementById('bm-count').textContent=bookmarks.length;}
+
+/* ============ TIMER ============ */
+function startTimer(secs){
+  if(quizState.timerInterval)clearInterval(quizState.timerInterval);
+  let rem=secs;const el=document.getElementById('timer');
+  quizState.timerInterval=setInterval(()=>{
+    rem--;quizState.elapsed++;
+    const m=Math.floor(rem/60).toString().padStart(2,'0');
+    const s=(rem%60).toString().padStart(2,'0');
+    el.textContent=`${m}:${s}`;
+    const pct=rem/secs;
+    el.className='timer'+(pct<0.1?' danger':pct<0.25?' warn':'');
+    if(rem<=0){clearInterval(quizState.timerInterval);submitQuiz();}
+  },1000);
+}
+
+/* ============ SUBMIT ============ */
+function confirmSubmit(){
+  const ans=Object.keys(quizState.answers).length,total=quizState.questions.length;
+  document.getElementById('confirm-msg').textContent=`You've answered ${ans} of ${total} questions. Unanswered questions will be skipped.`;
+  showModal('confirm-modal');
+}
+function submitQuiz(){
+  closeModal('confirm-modal');
+  clearInterval(quizState.timerInterval);
+  showResults();
+}
+
+/* ============ RESULTS ============ */
+function showResults(){
+  const qs=quizState.questions,ans=quizState.answers;
+  let correct=0,wrong=0,skipped=0;
+  qs.forEach((q,i)=>{
+    if(ans[i]===undefined)skipped++;
+    else if(ans[i]===q.ans)correct++;
+    else wrong++;
+  });
+  const marks=correct*4-wrong;
+  const total=qs.length*4;
+  const pct=Math.round(correct/qs.length*100);
+  const pass=pct>=40;
+  const elapsed=quizState.elapsed;
+  const grade=pct>=85?'A+':pct>=70?'A':pct>=55?'B+':pct>=40?'B':'F';
+  const em=Math.floor(elapsed/60).toString().padStart(2,'0');
+  const es=(elapsed%60).toString().padStart(2,'0');
+
+  document.getElementById('score-pct').textContent=pct+'%';
+  document.getElementById('score-grade').textContent=grade;
+  document.getElementById('score-ring').className='score-ring '+(pass?'pass':'fail');
+  document.getElementById('score-title').textContent=pass?'🎉 Great Work!':'📚 Keep Practicing!';
+  document.getElementById('score-info').textContent=`${quizState.subject} • ${quizState.diff} • ${qs.length} Questions`;
+  document.getElementById('r-correct').textContent=correct;
+  document.getElementById('r-wrong').textContent=wrong;
+  document.getElementById('r-skip').textContent=skipped;
+  document.getElementById('r-marks').textContent=`${marks}/${total}`;
+  document.getElementById('r-time').textContent=`${em}:${es}`;
+
+  const rev=document.getElementById('review-section');
+  rev.innerHTML=`<div class="review-label">📋 Detailed Review — ${qs.length} Questions</div>`;
+  qs.forEach((q,i)=>{
+    const ua=ans[i];
+    const isCorrect=ua===q.ans,isSkipped=ua===undefined;
+    const type=isSkipped?'skipped':isCorrect?'correct':'wrong';
+    const badge=isSkipped?`<span class="badge badge-s">— Skipped</span>`:isCorrect?`<span class="badge badge-c">✓ Correct</span>`:`<span class="badge badge-w">✗ Wrong</span>`;
+    rev.innerHTML+=`
+      <div class="res-card ${type}">
+        <div class="res-card-top">
+          <span style="font-size:0.75rem;color:var(--muted);">Q${i+1} <span class="diff-badge diff-${q.diff}">${q.diff}</span></span>
+          ${badge}
+        </div>
+        <div class="res-q">${q.q}</div>
+        ${q.opts.map((o,oi)=>{
+          let cls='';
+          if(oi===q.ans)cls='c';
+          else if(oi===ua&&!isCorrect)cls='w';
+          if(!cls)return`<div class="res-opt" style="color:var(--muted)">${String.fromCharCode(65+oi)}. ${o.text}</div>`;
+          return`<div class="res-opt ${cls}">${String.fromCharCode(65+oi)}. ${o.text}${oi===q.ans?' ✓ Correct':''}${oi===ua&&!isCorrect?' ✗ Your Answer':''}</div>`;
+        }).join('')}
+      </div>`;
+  });
+  showPage('results-page');
+}
+
+/* ============ INIT ============ */
+updateBmCount();
+</script>
+</body>
+</html>
